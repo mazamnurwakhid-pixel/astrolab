@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AstroLab Virtual</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap">
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},options:{enableMenu:false},svg:{fontCache:'global'},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>tex())}};</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<div id="lab" hidden>
+<header>
+<h1><i></i>AstroLab Virtual</h1>
+<div id="gnav"></div>
+<div id="st"><span>Sisa waktu <b id="tm">30:00</b></span><span id="vb">Pelanggaran: 0</span><button id="un">Akhiri sesi</button></div>
+<button id="lk" class="go">Mode fokus</button>
+<span id="who"></span><button id="out">Keluar</button>
+</header>
+<div class="bar" id="nav"></div>
+<main>
+<section class="card">
+<h2 id="mt"></h2>
+<p class="sub" id="md"></p>
+<canvas id="cv"></canvas>
+</section>
+<section>
+<div class="card"><div id="ctl"></div><div class="rd" id="rd"></div></div>
+<div class="card" id="qz" style="margin-top:16px">
+<h2>Soal latihan</h2>
+<p id="qt"></p>
+<input id="ans" type="number" step="any" placeholder="Jawaban" aria-label="Jawaban">
+<span id="qu"></span>
+<div class="row"><button id="ck" class="go">Cek jawaban</button><button id="nq">Soal baru</button><span id="sc" style="align-self:center;color:var(--mu);font-size:14px"></span></div>
+<div id="fb"></div>
+</div>
+</section>
+</main>
+
+<div class="ov" id="gate" hidden><div class="card">
+<h2>Mulai sesi fokus</h2>
+<p class="sub">Soal diambil acak dari menu yang sedang dibuka, jawaban benar +10 poin. Layar penuh dikunci selama timer berjalan. Pindah tab, keluar layar penuh, salin, dan tempel dicatat sebagai pelanggaran. Sebelum waktu habis, sesi hanya bisa diakhiri dengan PIN guru.</p>
+<label for="dur">Durasi sesi (menit)</label>
+<input id="dur" type="number" min="1" max="240" value="30">
+<label for="cnt">Jumlah soal</label>
+<input id="cnt" type="number" min="1" max="50" value="10">
+<label for="pin">PIN guru (minimal 4 karakter)</label>
+<input id="pin" type="password" autocomplete="off">
+<div class="row"><button id="gs" class="go">Mulai sesi</button><button id="gc">Batal</button></div>
+<small id="gn"></small>
+</div></div>
+
+<div class="ov" id="warn" hidden><div class="card">
+<h2>Kamu keluar dari layar penuh</h2>
+<p class="sub">Kembali ke layar penuh untuk melanjutkan belajar. Pelanggaran ini sudah dicatat.</p>
+<button id="rf" class="go">Kembali ke layar penuh</button>
+</div></div>
+
+<div class="ov" id="unl" hidden><div class="card">
+<h2>Akhiri sesi fokus</h2>
+<label for="up">Masukkan PIN guru</label>
+<input id="up" type="password" autocomplete="off">
+<div class="row"><button id="uo" class="go">Akhiri</button><button id="uc">Lanjut belajar</button></div>
+<small id="ue" class="no"></small>
+</div></div>
+
+<div class="ov" id="sum" hidden><div class="card">
+<h2>Ringkasan sesi</h2>
+<p id="sm" class="sub"></p>
+<button id="sx" class="go">Tutup</button>
+</div></div>
+
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
